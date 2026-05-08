@@ -1,0 +1,60 @@
+// Job Answer Studio — Prisma schema (SQLite, single user)
+// See docs/plans/2026-05-07-job-answer-studio-design.md §3
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Resume {
+  id        String   @id @default(cuid())
+  name      String
+  language  String // "zh" | "en"
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companies Company[]
+}
+
+model Company {
+  id           String   @id @default(cuid())
+  name         String
+  jdText       String
+  companyNotes String?
+  resumeId     String
+  resume       Resume   @relation(fields: [resumeId], references: [id])
+  status       String   @default("applying") // applying | interview | offer | rejected
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  questions Question[]
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  text      String
+  language  String // "zh" | "en"
+  order     Int
+  createdAt DateTime @default(now())
+
+  answers Answer[]
+}
+
+model Answer {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  content    String
+  version    Int
+  refineHint String?
+  parentId   String? // previous Answer.id; null for v1
+  isPicked   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+}
