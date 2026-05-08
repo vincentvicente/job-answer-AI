@@ -1,9 +1,9 @@
-# Job Answer Studio — Design Doc
+# Job Answer AI — Design Doc
 
 **Date**: 2026-05-07
 **Status**: Approved, ready to build
 **Owner**: vicentezhu
-**Codename**: `job-answer-studio` (placeholder, may rename)
+**Codename**: `job-answer-ai` (renamed from `job-answer-studio`)
 
 ---
 

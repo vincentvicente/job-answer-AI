@@ -1,4 +1,4 @@
-// Job Answer Studio — Prisma schema (SQLite, single user)
+// Job Answer AI — Prisma schema (SQLite, single user)
 // See docs/plans/2026-05-07-job-answer-studio-design.md §3
 
 generator client {

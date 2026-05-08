@@ -3,8 +3,9 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Job Answer Studio",
-  description: "AI-assisted answers for job application questions",
+  title: "Job Answer AI",
+  description:
+    "AI-assisted answers for job application questions — paste your résumé, the JD, and the question, get a tailored draft.",
 };
 
 export default function RootLayout({
@@ -20,7 +21,7 @@ export default function RootLayout({
               className="flex items-center gap-2 text-base font-semibold tracking-tight"
             >
               <span className="text-accent">●</span>
-              <span>Job Answer Studio</span>
+              <span>Job Answer AI</span>
             </Link>
             <nav className="flex items-center gap-1 text-sm">
               <Link
